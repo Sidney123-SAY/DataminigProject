@@ -1,0 +1,51 @@
+boutique_1,emplacement_1,ca_1,boutique_2,emplacement_2,ca_2,distance_m
+B138,gare,27270,B161,rue passante,14189,69
+B136,gare,28478,B149,rue passante,9767,102
+B113,centre commercial,20130,B137,centre commercial,18792,143
+B110,rue passante,12349,B103,rue passante,17970,147
+B133,rue passante,11723,B106,centre commercial,20043,158
+B117,rue passante,9679,B153,rue passante,18517,170
+B129,quartier résidentiel,14060,B154,rue passante,9255,175
+B159,quartier résidentiel,16459,B158,gare,32528,189
+B102,quartier résidentiel,15328,B104,quartier résidentiel,13811,191
+B129,quartier résidentiel,14060,B146,rue passante,22393,214
+B125,centre commercial,15120,B104,quartier résidentiel,13811,230
+B144,quartier résidentiel,17463,B142,quartier résidentiel,11921,235
+B113,centre commercial,20130,B123,centre commercial,14452,240
+B133,rue passante,11723,B139,quartier résidentiel,20273,246
+B146,rue passante,22393,B154,rue passante,9255,247
+B106,centre commercial,20043,B139,quartier résidentiel,20273,255
+B142,quartier résidentiel,11921,B125,centre commercial,15120,256
+B118,gare,36020,B152,centre commercial,18052,278
+B117,rue passante,9679,B133,rue passante,11723,281
+B153,rue passante,18517,B142,quartier résidentiel,11921,304
+B142,quartier résidentiel,11921,B104,quartier résidentiel,13811,310
+B131,quartier résidentiel,16294,B159,quartier résidentiel,16459,317
+B110,rue passante,12349,B111,rue passante,13958,336
+B148,rue passante,20469,B126,rue passante,16850,341
+B155,rue passante,11514,B126,rue passante,16850,345
+B137,centre commercial,18792,B123,centre commercial,14452,346
+B124,rue passante,19268,B111,rue passante,13958,368
+B152,centre commercial,18052,B103,rue passante,17970,380
+B131,quartier résidentiel,16294,B106,centre commercial,20043,381
+B102,quartier résidentiel,15328,B143,rue passante,28135,386
+B144,quartier résidentiel,17463,B125,centre commercial,15120,387
+B153,rue passante,18517,B133,rue passante,11723,405
+B117,rue passante,9679,B106,centre commercial,20043,408
+B102,quartier résidentiel,15328,B125,centre commercial,15120,420
+B153,rue passante,18517,B144,quartier résidentiel,17463,433
+B160,rue passante,15102,B109,rue passante,19632,452
+B135,quartier résidentiel,17105,B108,rue passante,9978,461
+B102,quartier résidentiel,15328,B142,quartier résidentiel,11921,462
+B117,rue passante,9679,B142,quartier résidentiel,11921,462
+B111,rue passante,13958,B103,rue passante,17970,466
+B122,rue passante,13262,B146,rue passante,22393,466
+B127,quartier résidentiel,19389,B158,gare,32528,468
+B110,rue passante,12349,B152,centre commercial,18052,478
+B153,rue passante,18517,B104,quartier résidentiel,13811,481
+B143,rue passante,28135,B139,quartier résidentiel,20273,482
+B120,rue passante,8964,B157,centre commercial,23439,490
+B131,quartier résidentiel,16294,B158,gare,32528,491
+B140,centre commercial,19995,B138,gare,27270,497
+B143,rue passante,28135,B153,rue passante,18517,499
+B140,centre commercial,19995,B161,rue passante,14189,499

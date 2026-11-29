@@ -1,0 +1,7 @@
+,median,median,count,count
+voisine_500m,pas de voisine,voisine < 500 m,pas de voisine,voisine < 500 m
+emplacement,,,,
+centre commercial,17078.0,19394.0,3,8
+gare,31228.0,30503.0,1,4
+quartier résidentiel,14376.0,16376.0,6,10
+rue passante,14937.0,14074.0,7,20
