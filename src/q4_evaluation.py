@@ -10,11 +10,16 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 from sklearn.linear_model import LinearRegression
-from sklearn.metrics import mean_absolute_error, root_mean_squared_error, r2_score
+from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 from sklearn.model_selection import KFold
 
 # 1. Chargement des 59 boutiques nettoyées et des 3 variables de la Question 3
-df = pd.read_csv("data/clean/boutiques_clean.csv")
+racine_projet = Path(__file__).resolve().parent.parent
+chemin_donnees = racine_projet / "data" / "clean" / "boutiques_clean.csv"
+dossier_tables = racine_projet / "outputs" / "tables"
+dossier_figures = racine_projet / "outputs" / "figures"
+df = pd.read_csv(chemin_donnees)
+
 features = ["surface_m2", "passage_pietons_jour", "concurrents_300m"]
 cible = "ca_moyen_2024"
 
@@ -38,13 +43,13 @@ for train_idx, val_idx in kf.split(X):
     oof_preds[val_idx] = preds
 
     maes.append(float(mean_absolute_error(y_val, preds)))
-    rmses.append(float(root_mean_squared_error(y_val, preds)))
+    rmses.append(float(np.sqrt(mean_squared_error(y_val, preds))))
     r2s.append(float(r2_score(y_val, preds)))
 
     # Modèle de référence ('moyenne') : prédit la moyenne de l'apprentissage
     pred_base = np.full(len(y_val), y_train.mean())
     base_maes.append(float(mean_absolute_error(y_val, pred_base)))
-    base_rmses.append(float(root_mean_squared_error(y_val, pred_base)))
+    base_rmses.append(float(np.sqrt(mean_squared_error(y_val, pred_base))))
 
 mae_moy, mae_std = float(np.mean(maes)), float(np.std(maes))
 rmse_moy, rmse_std = float(np.mean(rmses)), float(np.std(rmses))
@@ -53,10 +58,15 @@ r2_moy, r2_std = float(np.mean(r2s)), float(np.std(r2s))
 base_mae_moy = float(np.mean(base_maes))
 base_rmse_moy = float(np.mean(base_rmses))
 
+ca_moyen_global = float(y.mean())
+erreur_rel_pct = (mae_moy / ca_moyen_global) * 100.0
+statut_seuil = "Sous les 40 %" if erreur_rel_pct < 40.0 else "Au-dessus des 40 %"
+
 print("=== PARTIE 1 : Validation croisée 5 tours (moyenne +/- écart-type) ===")
 print(f"MAE  : {mae_moy:.0f} +/- {mae_std:.0f}  (modèle 'moyenne' : {base_mae_moy:.0f})")
 print(f"RMSE : {rmse_moy:.0f} +/- {rmse_std:.0f}  (modèle 'moyenne' : {base_rmse_moy:.0f})")
 print(f"R²   : {r2_moy:.3f} +/- {r2_std:.3f}")
+print(f"Erreur relative (MAE / CA moyen) : {erreur_rel_pct:.1f} % -> {statut_seuil}")
 
 # 3. Partie 2 : Analyse des résidus (résidu = réel - prédit)
 residus = y - oof_preds
@@ -79,10 +89,10 @@ print(
 )
 
 # 4. Création des dossiers de sortie
-Path("outputs/tables").mkdir(parents=True, exist_ok=True)
-Path("outputs/figures").mkdir(parents=True, exist_ok=True)
+dossier_tables.mkdir(parents=True, exist_ok=True)
+dossier_figures.mkdir(parents=True, exist_ok=True)
 
-# / TABLE 1 (Partie 1) : Métriques K-Fold vs modèle 'moyenne' /
+# TABLE 1 (Partie 1) : Métriques K-Fold vs modèle 'moyenne'
 table_kfold = pd.DataFrame(
     [
         {
@@ -106,9 +116,16 @@ table_kfold = pd.DataFrame(
             "gain_vs_moyenne": f"+{r2_moy:.3f}",
             "lecture": "Part d'écart expliquée sur les plis de validation",
         },
+        {
+            "indicateur": "Erreur relative (MAE / CA moyen)",
+            "modele_lineaire": f"{erreur_rel_pct:.1f} %",
+            "modele_moyenne": "repère : 40.0 %",
+            "gain_vs_moyenne": statut_seuil,
+            "lecture": f"Calculé sur CA moyen = {ca_moyen_global:.0f} (n={len(df)})",
+        },
     ]
 )
-table_kfold.to_csv("outputs/tables/q4_kfold_metriques.csv", index=False)
+table_kfold.to_csv(dossier_tables / "q4_kfold_metriques.csv", index=False)
 
 # / FIGURE 1 (Partie 1) : MAE par tour de validation croisée /
 tours = [f"Tour {i}" for i in range(1, 6)]
@@ -121,7 +138,7 @@ plt.ylabel("MAE (unité du fichier)")
 plt.title("Question 4 - Erreur MAE par tour en validation croisée (5 plis)")
 plt.legend()
 plt.tight_layout()
-plt.savefig("outputs/figures/q4_kfold_erreur_par_pli.png", dpi=150)
+plt.savefig(dossier_figures / "q4_kfold_erreur_par_pli.png", dpi=150)
 plt.close()
 
 # / TABLE 2 (Partie 2) : Synthèse des résidus /
@@ -156,7 +173,7 @@ for rang, row in top3.iterrows():
     )
 
 table_residus = pd.DataFrame(lignes_residus)
-table_residus.to_csv("outputs/tables/q4_residus_synthese.csv", index=False)
+table_residus.to_csv(dossier_tables / "q4_residus_synthese.csv", index=False)
 
 # FIGURE 2 (Partie 2) : Résidus en fonction du CA prédit 
 plt.figure(figsize=(8, 5))
@@ -169,7 +186,7 @@ plt.ylabel("Résidu = CA réel - CA prédit (unité du fichier)")
 plt.title("Question 4 - Résidus en fonction de la prédiction (validation 5-Fold)")
 plt.legend()
 plt.tight_layout()
-plt.savefig("outputs/figures/q4_residus_kfold.png", dpi=150)
+plt.savefig(dossier_figures / "q4_residus_kfold.png", dpi=150)
 plt.close()
 
 print("\n2 tables et 2 figures Q4 générées dans outputs/tables/ et outputs/figures/.")

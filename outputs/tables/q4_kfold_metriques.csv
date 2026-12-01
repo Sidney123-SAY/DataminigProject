@@ -2,3 +2,4 @@ indicateur,modele_lineaire,modele_moyenne,gain_vs_moyenne,lecture
 MAE (unité du fichier),2249 +/- 354,4492,-50 %,Erreur absolue moyenne (moyenne +/- écart-type sur 5 tours)
 RMSE (unité du fichier),2747 +/- 370,5748,-52 %,Fait peser davantage les grosses erreurs
 R² (validation),0.702 +/- 0.169,0.000,+0.702,Part d'écart expliquée sur les plis de validation
+Erreur relative (MAE / CA moyen),13.1 %,repère : 40.0 %,Sous les 40 %,Calculé sur CA moyen = 17210 (n=59)
