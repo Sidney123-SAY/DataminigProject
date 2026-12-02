@@ -13,7 +13,12 @@ from sklearn.linear_model import LinearRegression
 
 
 # 1. Chargement de la base nettoyée (59 boutiques)
-df = pd.read_csv("data/clean/boutiques_clean.csv")
+racine_projet = Path(__file__).resolve().parent.parent
+chemin_donnees = racine_projet / "data" / "clean" / "boutiques_clean.csv"
+dossier_tables = racine_projet / "outputs" / "tables"
+dossier_figures = racine_projet / "outputs" / "figures"
+
+df = pd.read_csv(chemin_donnees, encoding="utf-8")
 
 features_q3 = ["surface_m2", "passage_pietons_jour", "concurrents_300m"]
 cible = "ca_moyen_2024"
@@ -53,8 +58,8 @@ print(f"R² (apprentissage)        : {r2_train:.3f}")
 print(f"CA estimé (unité fichier) : {ca_estime:.0f}")
 
 # 5. Sauvegarde du tableau dans outputs/tables/ (convention du dépôt)
-Path("outputs/tables").mkdir(parents=True, exist_ok=True)
-Path("outputs/figures").mkdir(parents=True, exist_ok=True)
+dossier_tables.mkdir(parents=True, exist_ok=True)
+dossier_figures.mkdir(parents=True, exist_ok=True)
 
 table_lisible = pd.DataFrame(
     [
@@ -80,7 +85,7 @@ table_lisible = pd.DataFrame(
         },
     ]
 )
-table_lisible.to_csv("outputs/tables/q3_estimation_ca.csv", index=False)
+table_lisible.to_csv(dossier_tables / "q3_estimation_ca.csv", index=False, encoding="utf-8")
     
 
 # 6. Graphique de positionnement du local cible par rapport au réseau (pour les slides)
@@ -92,5 +97,5 @@ plt.ylabel("CA moyen 2024 (unité du fichier)")
 plt.title("Question 3 - Positionnement du local cible (95 m², 4 200 passants/j, 2 concurrents)")
 plt.legend()
 plt.tight_layout()
-plt.savefig("outputs/figures/q3_estimation_local.png", dpi=150)
+plt.savefig(dossier_figures / "q3_estimation_local.png", dpi=150)
 plt.close()
