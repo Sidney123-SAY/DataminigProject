@@ -1,3 +1,4 @@
+
 # Questions 7 et 8 : combien de modèles de boutique, et quel format reproduire ?
 
 ## La question
