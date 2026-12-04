@@ -1,0 +1,5 @@
+indicateur,valeur,lecture
+Surface du local (m²),95.0,Médiane réseau : 81 m²
+Passage piétons / jour,4200.0,Médiane réseau : 3559 / j
+Concurrents à moins de 300 m,2.0,Médiane réseau : 2
+CA estimé (unité du fichier),18249.0,Médiane réseau : 16459 ; R² apprentissage = 0.831

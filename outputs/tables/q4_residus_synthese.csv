@@ -1,0 +1,7 @@
+indicateur,valeur,lecture
+Résidu moyen (réel - prédit),-9.1,Proche de 0 : pas de biais global systématique
+Écart-type des résidus,2806,Dispersion globale des erreurs hors échantillon
+Plage des résidus (min / max),-6224 / +7933,Plus grand écart absolu : 7933
+Plus gros écart #1 (B118),+7934,gare — réel 36020 vs prédit 28087 (sous-estimé)
+Plus gros écart #2 (B127),-6224,quartier résidentiel — réel 19389 vs prédit 25613 (surestimé)
+Plus gros écart #3 (B100),-5513,rue passante — réel 14937 vs prédit 20450 (surestimé)
