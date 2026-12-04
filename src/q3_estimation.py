@@ -1,9 +1,9 @@
 """
 Question 3 - Maison Delorme
 Estimation du chiffre d'affaires moyen attendu pour un local :
-- surface : 95 m²
-- passage piétons : 4 200 / jour
-- concurrents à moins de 300 m : 2
+                                                              - surface : 95 m²
+                                                              - passage piétons : 4 200/jour
+                                                              - concurrents à moins de 300 m : 2
 """
 
 from pathlib import Path
@@ -12,7 +12,7 @@ import matplotlib.pyplot as plt
 from sklearn.linear_model import LinearRegression
 
 
-# 1. Chargement de la base nettoyée (59 boutiques)
+# 1. Chargement de boutiques_clean.csv (59 boutiques)
 racine_projet = Path(__file__).resolve().parent.parent
 chemin_donnees = racine_projet / "data" / "clean" / "boutiques_clean.csv"
 dossier_tables = racine_projet / "outputs" / "tables"
@@ -26,7 +26,7 @@ cible = "ca_moyen_2024"
 X = df[features_q3]
 y = df[cible]
 
-# 2. Contrôle du domaine d'apprentissage (règle du cours : ne pas interpréter hors domaine)
+# 2. Contrôle du domaine d'apprentissage 
 print("=== Domaine observé sur boutiques_clean.csv (n =", len(df), ") ===")
 for col in features_q3:
     print(
@@ -34,11 +34,11 @@ for col in features_q3:
         f"médiane={df[col].median():.1f} | max={df[col].max():.1f}"
     )
 
-# 3. Entraînement de la régression linéaire multiple
+# 3. régression linéaire multiple
 modele = LinearRegression()
 modele.fit(X, y)
 
-# 4. Prédiction pour le local demandé (95 m², 4 200 passages/j, 2 concurrents < 300 m)
+# 4. Estimation pour le local demandé
 local_cible = pd.DataFrame(
     {
         "surface_m2": [95.0],
@@ -88,7 +88,7 @@ table_lisible = pd.DataFrame(
 table_lisible.to_csv(dossier_tables / "q3_estimation_ca.csv", index=False, encoding="utf-8")
     
 
-# 6. Graphique de positionnement du local cible par rapport au réseau (pour les slides)
+# 6. Graphique estimation_local
 plt.figure(figsize=(8, 5))
 plt.scatter(df["passage_pietons_jour"], df["ca_moyen_2024"], alpha=0.75, label="Boutiques existantes (n=59)")
 plt.scatter([4200.0], [ca_estime], color="red", s=120, zorder=5, label=f"Local cible estimé ({ca_estime:.0f})")

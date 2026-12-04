@@ -13,7 +13,7 @@ from sklearn.linear_model import LinearRegression
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 from sklearn.model_selection import KFold
 
-# 1. Chargement des 59 boutiques nettoyées et des 3 variables de la Question 3
+# 1. Chargement de boutiques_clean.csv et des 3 variables de la Question 3
 racine_projet = Path(__file__).resolve().parent.parent
 chemin_donnees = racine_projet / "data" / "clean" / "boutiques_clean.csv"
 dossier_tables = racine_projet / "outputs" / "tables"
@@ -127,7 +127,7 @@ table_kfold = pd.DataFrame(
 )
 table_kfold.to_csv(dossier_tables / "q4_kfold_metriques.csv", index=False)
 
-# / FIGURE 1 (Partie 1) : MAE par tour de validation croisée /
+# FIGURE 1 (Partie 1) : MAE par tour de validation croisée 
 tours = [f"Tour {i}" for i in range(1, 6)]
 plt.figure(figsize=(8, 4.8))
 plt.bar(tours, maes, color="#4C72B0", label="MAE du tour")
@@ -141,7 +141,7 @@ plt.tight_layout()
 plt.savefig(dossier_figures / "q4_kfold_erreur_par_pli.png", dpi=150)
 plt.close()
 
-# / TABLE 2 (Partie 2) : Synthèse des résidus /
+# TABLE 2 (Partie 2) : Synthèse des résidus 
 top3 = df_residus.sort_values("erreur_abs", ascending=False).head(3).reset_index(drop=True)
 
 lignes_residus = [
