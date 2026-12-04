@@ -1,0 +1,4 @@
+boutique_id,anciennete_mois,ca_moyen_2024,surface_m2,loyer_mensuel_eur,passage_pietons_jour,concurrents_300m,effectif,amplitude_horaire_h,Sous_mediane
+B149,21.0,9767.25,70.0,5219.0,2290.0,3,3.0,13.7,True
+B139,10.0,20272.58333333333,92.0,4065.0,5764.0,2,3.0,10.2,False
+B123,19.0,14452.166666666666,50.0,3915.0,1138.0,0,2.0,13.5,True
