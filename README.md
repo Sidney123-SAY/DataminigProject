@@ -1,3 +1,4 @@
+
 # Maison Delorme : où et comment ouvrir les 8 prochaines boutiques
 
 Projet de fin de module Datamining, B3 à l'ECE Paris, sujet 3.
@@ -10,7 +11,7 @@ L'équipe : Sidney Acuche Yehouessi (nettoyage, Q2 et Q9), Hocine Azouaou (Q3 et
 
 Les fichiers d'origine sont dans data/raw et on n'y touche jamais. Le script src/01_nettoyage.py les vérifie et écrit les fichiers propres dans data/clean, et toutes les questions partent de là. Il y a un script par question dans src, les explications dans docs et les résultats dans outputs (les tableaux en csv, les graphiques en png). Chacun a travaillé sur sa branche, et on fusionne dans main avec des pull requests.
 
-Pour tout relancer, il faut installer les librairies avec pip install -r requirements.txt, puis lancer depuis la racine du projet python src/01_nettoyage.py en premier. Ensuite on peut lancer les scripts des questions dans n'importe quel ordre : q2_loyer_potentiel.py, q3_estimation.py, q4_evaluation.py, 04_q5_q6_classification.py, q7-q8_Clustering&analyse.py et q9_carte.py. Le nom du fichier q7-q8 contient un &, donc il faut le mettre entre guillemets dans le terminal.
+Pour tout relancer, il faut installer les librairies avec pip install -r requirements.txt, puis lancer depuis la racine du projet python src/01_nettoyage.py en premier. Ensuite on peut lancer les scripts des questions dans n'importe quel ordre : q1_diagnostic.py, q2_loyer_potentiel.py, q3_estimation.py, q4_evaluation.py, 04_q5_q6_classification.py, q7-q8_Clustering&analyse.py et q9_carte.py. Le nom du fichier q7-q8 contient un &, donc il faut le mettre entre guillemets dans le terminal.
 
 ## Le nettoyage
 
@@ -20,7 +21,7 @@ Le CA utilisé partout est ca_moyen_2024, la moyenne des 12 mois de ventes. Atte
 
 ## Les réponses
 
-Q1, les 3 boutiques en difficulté : à compléter.
+Q1, les 3 boutiques en difficulté (src/q1_diagnostic.py, docs/q1_methode.md). On ne retrouve que 3 boutiques de moins de 24 mois dans les données nettoyées, contre 18 annoncées dans le sujet. Elles réalisent en moyenne 14,46 % de CA en moins que les boutiques anciennes, avec un passage piéton inférieur de 35,58 %, un effectif réduit de 32,43 % et une surface inférieure de 14,42 %. B149 et B123 sont sous la médiane du CA du réseau (16 459), tandis que B139 la dépasse. B149 présente notamment un loyer élevé par rapport à son CA et trois concurrents à proximité, alors que B123 présente un faible passage piéton et une petite surface. Le manque de passage piéton constitue une piste importante pour expliquer les difficultés. On conseille donc de privilégier les emplacements passants et d'adapter la surface et les effectifs au potentiel commercial du local. Attention, les trois boutiques récentes ne sont pas nécessairement les trois boutiques en difficulté du sujet, et l'échantillon est trop petit pour généraliser les résultats. La médiane du CA est une référence de comparaison et non un seuil de rentabilité.
 
 Q2, le loyer est-il un bon indicateur du potentiel ? (src/q2_loyer_potentiel.py, docs/q2_methode.md). Non. Le loyer explique 18 % des écarts de CA entre boutiques, le passage piéton 67 %. Quand on met les deux dans la même régression, ce que rapportent 1 000 € de loyer en plus passe de 1 308 € à 391 €, donc le loyer suivait surtout le passage. On conseille de compter le passage devant la porte avant de signer et de voir le loyer comme un coût à négocier.
 
@@ -38,6 +39,6 @@ Q9, ce que montre la carte (src/q9_carte.py, docs/q9_methode.md). DBSCAN trouve 
 
 ## Synthèse et limites
 
-Les questions 2 à 9 sont maintenant toutes dans main. Il manque la Q1, et la synthèse des 8 ouvertures sera ajoutée dès qu'elle sera fusionnée.
+Les questions 1 à 9 sont maintenant traitées. La synthèse des 8 ouvertures sera ajoutée après la mise en commun des résultats.
 
-Nos limites : on n'a que 59 boutiques et une seule année de ventes, il y a un doute sur l'unité des montants, le modèle de la Q3 ne connaît pas le type d'emplacement, et les zones vides restent des pistes à vérifier sur le terrain.
+Nos limites : on n'a que 59 boutiques et une seule année de ventes, il y a un doute sur l'unité des montants, le modèle de la Q3 ne connaît pas le type d'emplacement, et les zones vides restent des pistes à vérifier sur le terrain. De plus, seules trois boutiques récentes sont présentes dans les données nettoyées, ce qui limite la portée du diagnostic de la Q1. Un chiffre d'affaires supérieur à la médiane ne garantit pas non plus la rentabilité d'une boutique.
