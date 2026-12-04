@@ -1,0 +1,7 @@
+boutiques,seuil_m,n_avec_voisine,ca_median_avec_voisine,n_sans_voisine,ca_median_sans_voisine,ecart
+toutes,300,26,16961,33,16294,667
+toutes,500,42,16977,17,15658,1319
+toutes,800,46,16635,13,13948,2687
+sans les gares,300,22,15224,32,16150,-926
+sans les gares,500,38,16376,16,15298,1078
+sans les gares,800,42,16150,12,13521,2629

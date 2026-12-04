@@ -1,0 +1,60 @@
+boutique_id,emplacement,modele,niveau_ca,surface_m2,effectif,amplitude_horaire_h,ca_moyen_2024
+B118,gare,2,CA haut,92.0,4.0,12.3,36020.25
+B102,quartier résidentiel,0,CA bas,110.0,5.0,8.2,15328.333333333334
+B140,centre commercial,1,CA haut,76.0,4.0,15.3,19995.166666666668
+B148,rue passante,2,CA haut,119.0,5.0,13.2,20468.833333333332
+B117,rue passante,1,CA bas,35.0,2.0,13.4,9679.416666666666
+B141,rue passante,1,CA bas,58.0,3.0,14.3,10614.083333333334
+B129,quartier résidentiel,1,CA bas,94.0,2.0,11.6,14059.583333333334
+B132,quartier résidentiel,0,CA bas,67.0,4.0,9.3,10077.166666666666
+B145,centre commercial,0,CA bas,67.0,5.0,11.0,13948.25
+B115,centre commercial,0,CA haut,70.0,4.0,8.1,23224.666666666668
+B120,rue passante,0,CA bas,74.0,4.0,10.8,8964.0
+B131,quartier résidentiel,1,CA bas,75.0,3.0,12.7,16293.833333333334
+B151,centre commercial,2,CA haut,110.0,6.0,9.8,17077.5
+B113,centre commercial,2,CA haut,78.0,5.0,13.6,20130.25
+B122,rue passante,1,CA bas,49.0,4.0,13.9,13261.5
+B127,quartier résidentiel,0,CA haut,119.0,4.0,10.4,19389.333333333332
+B130,quartier résidentiel,2,CA haut,130.0,6.0,12.5,18585.0
+B110,rue passante,1,CA bas,38.0,3.0,13.8,12348.583333333334
+B143,rue passante,0,CA haut,95.0,5.0,9.8,28135.0
+B112,gare,0,CA haut,77.0,3.0,9.0,31228.333333333332
+B137,centre commercial,2,CA haut,106.0,4.0,12.3,18792.166666666668
+B136,gare,1,CA haut,72.0,3.0,12.3,28477.583333333332
+B116,rue passante,1,CA bas,71.0,2.0,13.8,12068.416666666666
+B150,rue passante,2,CA haut,100.0,5.0,13.3,20798.25
+B152,centre commercial,1,CA haut,55.0,3.0,13.5,18052.25
+B155,rue passante,0,CA bas,80.0,3.0,10.8,11514.5
+B159,quartier résidentiel,2,CA haut,94.0,4.0,13.4,16459.0
+B153,rue passante,1,CA haut,81.0,4.0,13.5,18517.333333333332
+B135,quartier résidentiel,2,CA haut,96.0,5.0,11.5,17104.666666666668
+B133,rue passante,2,CA bas,92.0,4.0,12.8,11722.75
+B144,quartier résidentiel,1,CA haut,69.0,3.0,14.2,17462.916666666668
+B160,rue passante,1,CA bas,53.0,2.0,13.7,15102.5
+B109,rue passante,2,CA haut,90.0,4.0,14.9,19632.5
+B134,quartier résidentiel,2,CA bas,105.0,4.0,12.1,13093.916666666666
+B149,rue passante,1,CA bas,70.0,3.0,13.7,9767.25
+B124,rue passante,2,CA haut,117.0,5.0,12.6,19267.583333333332
+B158,gare,2,CA haut,106.0,6.0,12.4,32527.5
+B106,centre commercial,2,CA haut,107.0,6.0,11.0,20043.333333333332
+B111,rue passante,1,CA bas,56.0,3.0,14.6,13958.0
+B100,rue passante,1,CA bas,99.0,3.0,13.0,14937.333333333334
+B107,quartier résidentiel,1,CA bas,74.0,4.0,13.7,15658.333333333334
+B138,gare,0,CA haut,63.0,4.0,10.9,27269.75
+B156,quartier résidentiel,2,CA haut,101.0,5.0,12.7,19419.583333333332
+B126,rue passante,2,CA haut,110.0,6.0,14.5,16849.583333333332
+B142,quartier résidentiel,2,CA bas,100.0,5.0,14.7,11921.166666666666
+B146,rue passante,1,CA haut,85.0,3.0,13.4,22392.583333333332
+B161,rue passante,2,CA bas,82.0,6.0,14.5,14189.25
+B108,rue passante,0,CA bas,55.0,4.0,11.3,9978.333333333334
+B157,centre commercial,0,CA haut,91.0,5.0,10.3,23439.416666666668
+B114,quartier résidentiel,1,CA bas,45.0,2.0,10.8,9896.25
+B128,rue passante,1,CA bas,91.0,2.0,11.4,16006.666666666666
+B139,quartier résidentiel,0,CA haut,92.0,3.0,10.2,20272.583333333332
+B123,centre commercial,1,CA bas,50.0,2.0,13.5,14452.166666666666
+B119,rue passante,1,CA bas,66.0,4.0,12.2,12520.666666666666
+B103,rue passante,1,CA haut,55.0,2.0,14.8,17970.0
+B154,rue passante,1,CA bas,45.0,2.0,12.0,9255.333333333334
+B125,centre commercial,1,CA bas,80.0,3.0,12.4,15119.666666666666
+B104,quartier résidentiel,2,CA bas,91.0,5.0,11.5,13810.916666666666
+B147,rue passante,2,CA haut,108.0,5.0,13.3,16811.916666666668
