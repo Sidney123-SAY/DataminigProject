@@ -1,8 +1,11 @@
 """
 Question 4 - Maison Delorme
+
 Partie 1 : Évaluation de la régression linéaire multiple par validation croisée en 5 tours (K-Fold),
 avec comparaison au modèle 'moyenne' (MAE, RMSE, R², moyenne ± écart-type).
+
 Partie 2 : Analyse des résidus hors échantillon (CA réel - CA prédit).
+
 """
 
 from pathlib import Path
@@ -13,7 +16,7 @@ from sklearn.linear_model import LinearRegression
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 from sklearn.model_selection import KFold
 
-# 1. Chargement de boutiques_clean.csv et des 3 variables de la Question 3
+# Chargement de boutiques_clean.csv et des 3 variables de la Question 3
 racine_projet = Path(__file__).resolve().parent.parent
 chemin_donnees = racine_projet / "data" / "clean" / "boutiques_clean.csv"
 dossier_tables = racine_projet / "outputs" / "tables"
@@ -26,7 +29,7 @@ cible = "ca_moyen_2024"
 X = df[features]
 y = df[cible]
 
-# 2. Partie 1 : Validation croisée en 5 tours (K-Fold)
+# Partie 1 : Validation croisée en 5 tours (K-Fold)
 kf = KFold(n_splits=5, shuffle=True, random_state=42)
 
 maes, rmses, r2s = [], [], []
@@ -68,7 +71,7 @@ print(f"RMSE : {rmse_moy:.0f} +/- {rmse_std:.0f}  (modèle 'moyenne' : {base_rms
 print(f"R²   : {r2_moy:.3f} +/- {r2_std:.3f}")
 print(f"Erreur relative (MAE / CA moyen) : {erreur_rel_pct:.1f} % -> {statut_seuil}")
 
-# 3. Partie 2 : Analyse des résidus (résidu = réel - prédit)
+# Partie 2 : Analyse des résidus (résidu = réel - prédit)
 residus = y - oof_preds
 df_residus = df[["boutique_id", "emplacement", cible]].copy()
 df_residus["ca_predit"] = np.round(oof_preds, 1)
@@ -88,7 +91,7 @@ print(
     .to_string()
 )
 
-# 4. Création des dossiers de sortie
+# Création des dossiers de sortie
 dossier_tables.mkdir(parents=True, exist_ok=True)
 dossier_figures.mkdir(parents=True, exist_ok=True)
 
