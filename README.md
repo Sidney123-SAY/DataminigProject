@@ -10,7 +10,7 @@ L'équipe : Sidney Acuche Yehouessi (nettoyage, Q2 et Q9), Hocine Azouaou (Q3 et
 
 Les fichiers d'origine sont dans data/raw et on n'y touche jamais. Le script src/01_nettoyage.py les vérifie et écrit les fichiers propres dans data/clean, et toutes les questions partent de là. Il y a un script par question dans src, les explications dans docs et les résultats dans outputs (les tableaux en csv, les graphiques en png). Chacun a travaillé sur sa branche, et on fusionne dans main avec des pull requests.
 
-Pour tout relancer, il faut installer les librairies avec pip install -r requirements.txt, puis lancer depuis la racine du projet python src/01_nettoyage.py en premier. Ensuite on peut lancer les scripts des questions dans n'importe quel ordre : q2_loyer_potentiel.py, q3_estimation.py, q4_evaluation.py, q7-q8_Clustering&analyse.py et q9_carte.py.
+Pour tout relancer, il faut installer les librairies avec pip install -r requirements.txt, puis lancer depuis la racine du projet python src/01_nettoyage.py en premier. Ensuite on peut lancer les scripts des questions dans n'importe quel ordre : q2_loyer_potentiel.py, q3_estimation.py, q4_evaluation.py, 04_q5_q6_classification.py, q7-q8_Clustering&analyse.py et q9_carte.py. Le nom du fichier q7-q8 contient un &, donc il faut le mettre entre guillemets dans le terminal.
 
 ## Le nettoyage
 
@@ -24,11 +24,13 @@ Q1, les 3 boutiques en difficulté : à compléter.
 
 Q2, le loyer est-il un bon indicateur du potentiel ? (src/q2_loyer_potentiel.py, docs/q2_methode.md). Non. Le loyer explique 18 % des écarts de CA entre boutiques, le passage piéton 67 %. Quand on met les deux dans la même régression, ce que rapportent 1 000 € de loyer en plus passe de 1 308 € à 391 €, donc le loyer suivait surtout le passage. On conseille de compter le passage devant la porte avant de signer et de voir le loyer comme un coût à négocier.
 
-Q3, quel CA pour le local de 95 m² ? (src/q3_estimation.py). Avec une régression linéaire sur la surface, le passage et les concurrents, le local (95 m², 4 200 passants par jour, 2 concurrents) ferait environ 18 249 €, donc entre 16 000 et 20 500 € avec l'erreur mesurée en Q4. 1 000 passants de plus rapportent environ 1 209 €, un concurrent de plus en coûte 1 319 €, et 10 m² de plus rapportent 805 €.
+Q3, quel CA pour le local de 95 m² ? (src/q3_estimation.py, docs/q3_methode.md). Avec une régression linéaire sur la surface, le passage et les concurrents, le local (95 m², 4 200 passants par jour, 2 concurrents) ferait environ 18 249 €, donc entre 16 000 et 20 500 € avec l'erreur mesurée en Q4. 1 000 passants de plus rapportent environ 1 209 €, un concurrent de plus en coûte 1 319 €, et 10 m² de plus rapportent 805 €. Les caractéristiques du local restent dans ce qu'on observe déjà dans le réseau, donc on n'extrapole pas, et le R² sur les 59 boutiques est de 0,83.
 
 Q4, de combien se trompe l'estimation ? (src/q4_evaluation.py, docs/q4_methode.md). En validation croisée sur 5 plis, le modèle se trompe en moyenne de 2 249 €, contre 4 492 € si on prédisait juste la moyenne. C'est environ 13 % du CA moyen, bien en dessous des 40 %. Le R² en validation est de 0,70. Par contre il sous-estime les gares, parce qu'il ne connaît pas le type d'emplacement.
 
-Q5 et Q6, le profil d'une boutique qui marche et les erreurs du tri : à compléter.
+Q5, le local a-t-il le profil d'une boutique qui marche ? (src/04_q5_q6_classification.py, résultats dans outputs/tables/resultats_q5_q6.txt). On appelle boutique qui marche une boutique au-dessus du CA médian (16 459 €), ce qui en donne 30 sur 59. On utilise les k plus proches voisins sur la surface, le passage et les concurrents, standardisés pour que le passage ne pèse pas plus que le reste juste parce que ses chiffres sont plus grands. Pour choisir k on a fait une validation croisée répétée, et k = 7 donne le meilleur résultat avec 80 % de bonnes réponses, contre 51 % si on répondait toujours oui. Sur les 7 boutiques qui ressemblent le plus au local, 6 marchent, soit 86 %. Le résultat tient si on change la définition de boutique qui marche : 86 % avec un seuil plus bas et 71 % avec un seuil plus haut.
+
+Q6, combien d'erreurs fait le tri et où mettre le seuil ? (même script). L'AUC est de 0,88, donc le modèle classe bien les boutiques. On a comparé plusieurs seuils de décision avec la matrice de confusion. On garde 0,7 : sur les 59 boutiques, le modèle en signale 20 et se trompe seulement 2 fois parmi elles (précision de 90 %), mais il passe à côté de 12 bonnes boutiques. On accepte ce compromis parce qu'avec un bail de 9 ans, ouvrir une boutique qui ne marche pas coûte beaucoup plus cher que de rater un bon local. Le seuil 0,6 était l'autre choix possible : il rate moins de bonnes boutiques (8) mais laisse passer une erreur de plus (3).
 
 Q7 et Q8, les modèles de boutique et le bon format (src/q7-q8_Clustering&analyse.py, docs/q7_q8_methode.md). Un k-means sur la surface, l'effectif et l'amplitude donne 3 modèles : un petit format à horaires longs (25 boutiques, 69 m², 229 € de CA par m²), un format moyen à horaires courts (13 boutiques, 77 m², 208 € par m²) et un grand format (21 boutiques, 101 m², 173 € par m²). Le grand format vend beaucoup mais rapporte le moins au m². On conseille le petit format à horaires longs, placé dans une rue passante, puisque ce qui sépare les boutiques à CA haut des autres c'est surtout le passage (4 858 piétons par jour contre 2 647).
 
@@ -36,6 +38,6 @@ Q9, ce que montre la carte (src/q9_carte.py, docs/q9_methode.md). DBSCAN trouve 
 
 ## Synthèse et limites
 
-La synthèse des 8 ouvertures sera ajoutée quand toutes les questions seront fusionnées dans main.
+Les questions 2 à 9 sont maintenant toutes dans main. Il manque la Q1, et la synthèse des 8 ouvertures sera ajoutée dès qu'elle sera fusionnée.
 
 Nos limites : on n'a que 59 boutiques et une seule année de ventes, il y a un doute sur l'unité des montants, le modèle de la Q3 ne connaît pas le type d'emplacement, et les zones vides restent des pistes à vérifier sur le terrain.

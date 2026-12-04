@@ -27,21 +27,22 @@ if not os.path.exists(FICHIER):
     print("-> Corrigez la ligne FICHIER en haut du script.")
     raise SystemExit
 b = pd.read_csv(FICHIER, sep=None, engine="python")      # détecte tout seul , ou ;
-manquantes = [c for c in COLS + ["ca_mensuel_eur"] if c not in b.columns]
+manquantes = [c for c in COLS + ["ca_moyen_2024"] if c not in b.columns]
 if manquantes:
     print("ERREUR : colonnes introuvables :", manquantes)
     print("Colonnes du fichier :", list(b.columns))
     print("-> Adaptez COLS (ou renommez les colonnes) en haut du script.")
     raise SystemExit
 avant = len(b)
-b = b.dropna(subset=COLS + ["ca_mensuel_eur"])
-b = b[b["ca_mensuel_eur"] > 0]                           # CA vide ou -1 : boutique exclue
+b = b.dropna(subset=COLS + ["ca_moyen_2024"])
+b = b[b["ca_moyen_2024"] > 0]                           # CA vide ou -1 : boutique exclue
+# on prend ca_moyen_2024 (moyenne des 12 mois de ventes) comme dans toutes les autres questions
 print(f"Fichier : {FICHIER} | {avant} lignes, {len(b)} boutiques utilisables (CA connu)\n")
 LOCAL = pd.DataFrame({"surface_m2": [95], "passage_pietons_jour": [4200], "concurrents_300m": [2]})
 
 # ---------- 1. Définir "une boutique qui marche" ----------
-seuil_ca = b["ca_mensuel_eur"].median()
-y = (b["ca_mensuel_eur"] >= seuil_ca).astype(int)
+seuil_ca = b["ca_moyen_2024"].median()
+y = (b["ca_moyen_2024"] >= seuil_ca).astype(int)
 X = b[COLS]
 print(f"Seuil CA = {seuil_ca:,.0f} EUR/mois -> {y.sum()} boutiques 'qui marchent' sur {len(y)}")
 print(f"Référence 'tout dire OUI' : {y.mean():.0%} de bonnes réponses\n")
@@ -83,13 +84,13 @@ voisins = m[-1].kneighbors(m[0].transform(LOCAL), return_distance=False)[0]
 print(f"\nk = {K_CHOISI} : le local a {proba_local:.0%} de chances de marcher "
       f"({int(round(proba_local * K_CHOISI))} voisins sur {K_CHOISI} marchent)")
 print("Ses voisins les plus proches :")
-print(b.iloc[voisins][["boutique_id"] + COLS + ["ca_mensuel_eur"]].round(0).to_string(index=False))
+print(b.iloc[voisins][["boutique_id"] + COLS + ["ca_moyen_2024"]].round(0).to_string(index=False))
 
 # robustesse : et si on change la définition de "marche" ?
 print("\nTest : autre définition de 'marche'")
 for q in [0.4, 0.5, 0.6]:
-    s = b["ca_mensuel_eur"].quantile(q)
-    y2 = (b["ca_mensuel_eur"] >= s).astype(int)
+    s = b["ca_moyen_2024"].quantile(q)
+    y2 = (b["ca_moyen_2024"] >= s).astype(int)
     p2 = modele(K_CHOISI).fit(X, y2).predict_proba(LOCAL)[0, 1]
     print(f"  seuil = quantile {q:.0%} ({s:,.0f} EUR) : proba du local = {p2:.0%}")
 
@@ -123,3 +124,4 @@ ax.set_xticks([0, 1], ["dit NON", "dit OUI"])
 ax.set_yticks([0, 1], ["en réalité\nne marche pas", "en réalité\nmarche"])
 ax.set_title(f"Matrice de confusion (seuil {SEUIL_CHOISI:.0%})")
 plt.tight_layout(); plt.savefig("outputs/figures/q6_confusion.png", dpi=150)
+plt.close()
