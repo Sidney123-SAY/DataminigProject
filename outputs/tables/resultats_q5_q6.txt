@@ -1,0 +1,40 @@
+Fichier : data/clean/boutiques_clean.csv | 59 lignes, 59 boutiques utilisables (CA connu)
+
+Seuil CA = 16,459 EUR/mois -> 30 boutiques 'qui marchent' sur 59
+Référence 'tout dire OUI' : 51% de bonnes réponses
+
+Choix de k (moyenne sur 100 tours de validation croisée)
+ k  exactitude  ecart_type  precision  rappel    f1   auc
+ 1       0.703       0.109      0.723   0.700 0.701 0.703
+ 3       0.758       0.103      0.747   0.817 0.772 0.794
+ 5       0.785       0.103      0.783   0.827 0.795 0.837
+ 7       0.798       0.114      0.824   0.797 0.799 0.878
+ 9       0.791       0.113      0.819   0.782 0.789 0.881
+11       0.784       0.121      0.813   0.780 0.784 0.886
+13       0.795       0.117      0.826   0.785 0.795 0.896
+15       0.781       0.113      0.810   0.782 0.784 0.898
+21       0.774       0.110      0.815   0.757 0.771 0.867
+
+k = 7 : le local a 86% de chances de marcher (6 voisins sur 7 marchent)
+Ses voisins les plus proches :
+boutique_id  surface_m2  passage_pietons_jour  concurrents_300m  ca_moyen_2024
+       B150       100.0                4705.0                 2        20798.0
+       B109        90.0                3687.0                 2        19632.0
+       B139        92.0                5764.0                 2        20273.0
+       B161        82.0                3468.0                 2        14189.0
+       B106       107.0                5601.0                 2        20043.0
+       B156       101.0                1909.0                 2        19420.0
+       B135        96.0                3476.0                 3        17105.0
+
+Test : autre définition de 'marche'
+  seuil = quantile 40% (15,106 EUR) : proba du local = 86%
+  seuil = quantile 50% (16,459 EUR) : proba du local = 86%
+  seuil = quantile 60% (17,869 EUR) : proba du local = 71%
+
+AUC (classement, sans seuil) : 0.882
+ seuil  signales  faux_positifs  faux_negatifs  erreurs_sur_10  precision  rappel   f1
+   0.4        36             10              4             2.4       0.72    0.87 0.79
+   0.5        28              6              8             2.4       0.79    0.73 0.76
+   0.6        25              3              8             1.9       0.88    0.73 0.80
+   0.7        20              2             12             2.4       0.90    0.60 0.72
+   0.8        14              2             18             3.4       0.86    0.40 0.55
