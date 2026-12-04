@@ -1,0 +1,4 @@
+modele,n_boutiques,surface_m2,effectif,amplitude_h,ca_median,ca_par_m2,ca_par_euro_loyer,passage_median
+0,13,77.0,4.0,10.3,19389.33,208.18,2.86,7065.0
+1,25,69.0,3.0,13.5,14937.33,228.61,3.32,2848.0
+2,21,101.0,5.0,12.7,18585.0,173.04,2.93,3476.0
