@@ -37,8 +37,38 @@ Q7 et Q8, les modèles de boutique et le bon format (src/q7-q8_Clustering&analys
 
 Q9, ce que montre la carte (src/q9_carte.py, docs/q9_methode.md). DBSCAN trouve deux pôles, 27 boutiques au sud-est et 21 à l'ouest, plus 11 boutiques isolées qui vendent moins. La moitié des boutiques a une autre boutique Delorme à moins de 340 m, mais on ne voit pas de cannibalisation nette. Il reste deux grandes zones vides au nord, d'environ 8 km² chacune, qui sont nos pistes pour les ouvertures après un comptage du passage sur place.
 
-## Synthèse et limites
 
-Les questions 1 à 9 sont maintenant traitées. La synthèse des 8 ouvertures sera ajoutée après la mise en commun des résultats.
+## Synthèse finale — Stratégie des 8 nouvelles ouvertures
+
+À partir des analyses réalisées dans les questions 1 à 9, nous recommandons :
+
+- De prospecter en priorité les deux zones non couvertes au nord et au nord-est.
+- De privilégier un format d'environ 70 m², avec 3 personnes et une amplitude horaire de 13,5 heures.
+- De rechercher des emplacements à fort passage piéton, autour de 4 800 passages quotidiens ou davantage.
+- D'utiliser la régression linéaire pour estimer le chiffre d'affaires potentiel.
+- D'utiliser le modèle KNN avec un seuil de décision de 0,7 pour limiter les faux positifs.
+- De procéder progressivement aux 8 ouvertures : 2 boutiques pilotes, puis 4 boutiques et enfin 2 boutiques, sous réserve de validation des résultats précédents.
+
+### Évaluation du local candidat
+
+| Indicateur | Résultat |
+|---|---|
+| Surface | 95 m² |
+| Passage piéton quotidien | 4 200 |
+| Concurrents | 2 |
+| CA prévisionnel | 18 249 |
+| Erreur relative (MAE / CA moyen) | 13,1 % |
+| Fourchette indicative de CA | 16 000 à 20 500 |
+| Score KNN | 85,7 % |
+| Décision | GO conditionnel |
+
+Les montants sont exprimés dans l'unité du fichier.
+
+Ces recommandations constituent une aide à la décision et ne garantissent pas la rentabilité des futures boutiques. Une étude financière et une validation sur le terrain restent nécessaires.
+
+Le déploiement progressif et les objectifs de prospection constituent des recommandations stratégiques, et non des résultats directement calculés par les modèles.
+
+[Consulter la synthèse complète des 8 ouvertures](docs/synthese_8_ouvertures.md)
+
 
 Nos limites : on n'a que 59 boutiques et une seule année de ventes, il y a un doute sur l'unité des montants, le modèle de la Q3 ne connaît pas le type d'emplacement, et les zones vides restent des pistes à vérifier sur le terrain. De plus, seules trois boutiques récentes sont présentes dans les données nettoyées, ce qui limite la portée du diagnostic de la Q1. Un chiffre d'affaires supérieur à la médiane ne garantit pas non plus la rentabilité d'une boutique.
